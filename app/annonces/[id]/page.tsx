@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import ContactForm from "@/components/ContactForm";
 import EnergyScale from "@/components/EnergyScale";
 import Gallery from "@/components/Gallery";
@@ -30,7 +31,17 @@ export async function generateMetadata({ params }: PageProps<"/annonces/[id]">):
   };
 }
 
-export default async function AnnoncePage({ params }: PageProps<"/annonces/[id]">) {
+/* La fiche lit l'identifiant dans l'adresse : elle est rendue dans un
+   <Suspense> pour que la navigation vers une annonce reste immédiate. */
+export default function AnnoncePage({ params }: PageProps<"/annonces/[id]">) {
+  return (
+    <Suspense fallback={<div className="wrap" style={{ minHeight: "70vh" }} aria-busy="true" />}>
+      <Fiche params={params} />
+    </Suspense>
+  );
+}
+
+async function Fiche({ params }: Pick<PageProps<"/annonces/[id]">, "params">) {
   const { id } = await params;
   const a = getAnnonce(id);
   if (!a) notFound();

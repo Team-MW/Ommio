@@ -10,7 +10,7 @@ import { SITE } from "@/lib/site";
 
 const TEXTE = "Nos biens à vendre : OMMIO vous propose un large choix de biens immobiliers à l’achat, maison, appartement, terrain…";
 
-export const metadata: Metadata = { title: "Biens à vendre : maisons, appartements, terrains", description: TEXTE, alternates: { canonical: "/vente" } };
+export const metadata: Metadata = { title: "Maisons et appartements à vendre", description: TEXTE, alternates: { canonical: "/vente" } };
 
 export default function Page() {
   const annonces = ANNONCES.filter((a) => a.transaction === "vente");

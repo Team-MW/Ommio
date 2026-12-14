@@ -9,7 +9,7 @@ import { FAQ_GESTION } from "@/content/faq";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Gestion locative à Cugnaux et dans le Sud toulousain",
+  title: "Gestion locative à Cugnaux et Sud toulousain",
   alternates: { canonical: "/gestion" },
   description:
     "Gestion locative avec OMMIO : un interlocuteur unique, proche et réactif. Recherche des locataires, rédaction des baux, encaissement des loyers, suivi des travaux.",

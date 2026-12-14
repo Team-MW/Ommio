@@ -10,7 +10,7 @@ import { SITE } from "@/lib/site";
 
 const TEXTE = "Nos offres de location : appartements, maisons et locaux à Toulouse et dans le Sud toulousain.";
 
-export const metadata: Metadata = { title: "Location d’appartements et de maisons à Toulouse et environs", description: TEXTE, alternates: { canonical: "/location" } };
+export const metadata: Metadata = { title: "Location à Toulouse et dans le Sud toulousain", description: TEXTE, alternates: { canonical: "/location" } };
 
 export default function Page() {
   const annonces = ANNONCES.filter((a) => a.transaction === "location");

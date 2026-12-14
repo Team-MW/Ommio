@@ -8,7 +8,7 @@ import SocialBand from "@/components/SocialBand";
 import { FAQ_SYNDIC } from "@/content/faq";
 
 export const metadata: Metadata = {
-  title: "Syndic de copropriété à Cugnaux et Sud de Toulouse",
+  title: "Syndic de copropriété à Cugnaux",
   alternates: { canonical: "/syndic" },
   description:
     "OMMIO gère votre copropriété en collaboration avec le conseil syndical dans le Sud de Toulouse : proximité, 25 ans d’expérience, transparence, réactivité.",
