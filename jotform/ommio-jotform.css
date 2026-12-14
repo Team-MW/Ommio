@@ -502,7 +502,7 @@ html.supernova.isEmbeded .form-all {
 .form-all a:hover { color: #ee7203; }
 
 /* ----------------------------------------------------------------- Mobile */
-@media (max-width: 640px) {
+@media (max-width: 520px) {
     .supernova .form-all,
     .form-all {
         width: auto !important;

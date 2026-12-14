@@ -100,7 +100,6 @@ export default function Syndic() {
         surtitre="Syndic"
         titre="Vous cherchez un syndic sérieux et disponible pour gérer votre copropriété ?"
         texte="Contactez notre équipe de professionnels."
-        sujet="Demande de contact — syndic de copropriété"
       />
     </>
   );

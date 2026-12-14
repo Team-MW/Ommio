@@ -1,17 +1,16 @@
-import ContactForm from "./ContactForm";
+import AgencyMap from "./AgencyMap";
 import Icon from "./Icon";
+import JotformEmbed from "./JotformEmbed";
 import { SITE } from "@/lib/site";
 
 type Props = {
   surtitre: string;
   titre: string;
   texte: string;
-  sujet: string;
-  titreFormulaire?: string;
   carte?: boolean;
 };
 
-export default function ContactSection({ surtitre, titre, texte, sujet, titreFormulaire = "Contactez-nous", carte = false }: Props) {
+export default function ContactSection({ surtitre, titre, texte, carte = false }: Props) {
   return (
     <section className="section section-dark" id="contact">
       <div className="wrap contact">
@@ -35,18 +34,12 @@ export default function ContactSection({ surtitre, titre, texte, sujet, titreFor
           </div>
           {carte && (
             <div className="map">
-              <iframe
-                title="Plan d’accès à l’agence OMMIO, 62 rue de la Cressonnière à Cugnaux"
-                loading="lazy"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=1.3493%2C43.5290%2C1.3633%2C43.5351&layer=mapnik&marker=43.53206%2C1.3563055"
-              />
+              <AgencyMap lat={43.53206} lng={1.3563055} titre="Plan d’accès à l’agence OMMIO, 62 rue de la Cressonnière à Cugnaux" />
             </div>
           )}
         </div>
-        <div className="form-card reveal">
-          <h3>{titreFormulaire}</h3>
-          <p>Nous vous répondons dans les meilleurs délais.</p>
-          <ContactForm sujet={sujet} />
+        <div className="contact-embed reveal">
+          <JotformEmbed formId={SITE.devisFormId} titre="Formulaire de contact" />
         </div>
       </div>
     </section>

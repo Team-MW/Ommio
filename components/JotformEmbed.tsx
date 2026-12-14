@@ -31,6 +31,7 @@ export default function JotformEmbed({ formId, titre, hauteurInitiale = 900 }: P
       src={`https://form.jotform.com/${formId}`}
       style={{ height: hauteur }}
       scrolling="no"
+      loading="lazy"
     />
   );
 }

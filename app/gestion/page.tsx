@@ -80,7 +80,6 @@ export default function Gestion() {
         surtitre="Gestion locative"
         titre="Confiez-nous la gestion de votre bien"
         texte="Remplissez notre formulaire, nous serons heureux de vous faire une proposition."
-        sujet="Demande de proposition — gestion locative"
       />
     </>
   );

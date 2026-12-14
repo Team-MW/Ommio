@@ -166,8 +166,6 @@ export default function Accueil() {
         surtitre="Contact"
         titre="Nous vous aidons à acheter ou vendre votre bien en toute sérénité"
         texte="Engagez-vous avec nos agents immobiliers professionnels pour vendre, acheter ou louer votre maison."
-        sujet="Demande de contact depuis ommio.fr"
-        titreFormulaire="Contactez-nous !"
         carte
       />
     </>
