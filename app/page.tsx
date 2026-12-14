@@ -107,23 +107,35 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head reveal">
+      <section className="section section-dark commit">
+        <div className="wrap commit-layout">
+          <div className="commit-intro reveal">
             <span className="eyebrow">Nos engagements</span>
-            <h2>OMMIO met en avant des points essentiels pour chaque client</h2>
+            <h2>
+              OMMIO met en avant des <em>points essentiels</em> pour chaque client
+            </h2>
             <p>Forte de son expérience en immobilier, l’équipe d’OMMIO saura vous conseiller dans vos différents projets immobiliers.</p>
+            <div className="head-actions">
+              <Link className="btn btn-primary" href="/#contact">
+                Parler de mon projet
+              </Link>
+              <a className="btn btn-outline-light" href={SITE.telephoneLien}>
+                <Icon name="phone" />
+                {SITE.telephone}
+              </a>
+            </div>
           </div>
-          <div className="pillars">
-            {ENGAGEMENTS.map((e) => (
-              <div key={e.titre} className="pillar reveal">
-                <div className="ico">
-                  <Icon name={e.icon} />
-                </div>
+          <ol className="commit-list">
+            {ENGAGEMENTS.map((e, i) => (
+              <li key={e.titre} className="reveal">
+                <span className="commit-num">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{e.titre}</h3>
-              </div>
+                <span className="commit-ico">
+                  <Icon name={e.icon} />
+                </span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

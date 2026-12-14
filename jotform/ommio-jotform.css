@@ -1,0 +1,551 @@
+/* ==========================================================================
+   OMMIO Immobilier — habillage du formulaire Jotform
+   À coller dans : Concepteur de formulaire > Styles > CSS (remplacer tout l'ancien code)
+   Couleurs du site : encre #101113 · orange #ee7203 · papier #faf8f5 · lignes #e9e4dd
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* ------------------------------------------------------------------ Fond */
+html.supernova,
+html.supernova body {
+    background-color: #faf8f5 !important;
+    background-image:
+        radial-gradient(700px 460px at 0% 0%, rgba(238, 114, 3, 0.14), transparent 65%),
+        radial-gradient(620px 420px at 100% 100%, rgba(238, 114, 3, 0.11), transparent 62%) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+/* Formulaire intégré dans une page du site (Jotform ajoute alors la classe
+   « isEmbeded ») : fond transparent, la page du site fournit le décor. */
+html.supernova.isEmbeded,
+html.supernova.isEmbeded body {
+    background: transparent !important;
+}
+
+html.supernova.isEmbeded .form-all {
+    max-width: none !important;
+    margin: 2px 2px 44px !important;
+    width: auto !important;
+    box-shadow: 0 1px 2px rgba(16, 17, 19, 0.05), 0 26px 40px -26px rgba(16, 17, 19, 0.3) !important;
+}
+
+.form-all,
+.form-all input,
+.form-all textarea,
+.form-all select,
+.form-all button,
+.form-all label,
+.form-all .form-header,
+.form-all .form-subHeader {
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ----------------------------------------------------------------- Carte */
+.supernova .form-all,
+.form-all {
+    max-width: 720px !important;
+    margin: 48px auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid #e9e4dd !important;
+    border-radius: 26px !important;
+    box-shadow: 0 1px 2px rgba(16, 17, 19, 0.05), 0 40px 80px -32px rgba(16, 17, 19, 0.32) !important;
+    overflow: hidden !important;
+    color: #1d1f23 !important;
+}
+
+.form-all::before,
+.form-all::after { display: none !important; }
+
+.form-all ul.form-section,
+.form-all .form-section {
+    margin: 0 !important;
+    padding: 0 0 34px !important;
+    border-radius: 0 !important;
+}
+
+/* --------------------------------------------- En-tête : bandeau sombre */
+.form-all li[data-type="control_head"] {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+.form-all .form-header-group {
+    position: relative;
+    margin: 0 !important;
+    padding: 30px 44px 6px !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.form-all .form-header-group .header-text {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+.form-all .form-header-group .form-header {
+    margin: 0 !important;
+    color: #101113 !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.15 !important;
+}
+
+.form-all .form-header-group .form-subHeader {
+    margin: 10px 0 0 !important;
+    color: #666b74 !important;
+    font-size: 15.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+}
+
+/* Titres de section (hors premier) : petit trait orange au-dessus */
+.form-all .form-header-group .header-text::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin-bottom: 16px;
+    border-radius: 99px;
+    background: #ee7203;
+}
+
+/* Premier titre : grand bandeau noir + vague, comme les sections sombres du site */
+.form-all ul.form-section:first-of-type > li[data-type="control_head"]:first-child .form-header-group {
+    margin: 0 0 22px !important;
+    padding: 46px 44px 86px !important;
+    background-color: #101113 !important;
+    background-image:
+        radial-gradient(520px 300px at 100% 0%, rgba(238, 114, 3, 0.42), transparent 68%),
+        radial-gradient(380px 240px at 0% 100%, rgba(238, 114, 3, 0.16), transparent 70%) !important;
+    overflow: hidden;
+}
+
+.form-all ul.form-section:first-of-type > li[data-type="control_head"]:first-child .form-header-group::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 46px;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxNDQwIDkwJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSdub25lJz48cGF0aCBmaWxsPScjZWU3MjAzJyBkPSdNMCAzOGMxODAtMzQgMzYwLTM0IDU0MCAwczM2MCAzNCA1NDAgMCAyNDAtMzAgMzYwLTE4djcwSDB6Jy8+PHBhdGggZmlsbD0nI2ZmZmZmZicgZD0nTTAgNTZjMTgwLTMwIDM2MC0zMCA1NDAgMHMzNjAgMzAgNTQwIDAgMjQwLTI2IDM2MC0xNHY0OEgweicvPjwvc3ZnPg==") no-repeat center bottom / 100% 100%;
+    pointer-events: none;
+}
+
+.form-all ul.form-section:first-of-type > li[data-type="control_head"]:first-child .header-text::before {
+    content: "OMMIO Immobilier";
+    display: inline-block;
+    width: auto;
+    height: auto;
+    margin-bottom: 14px;
+    padding-left: 38px;
+    border-radius: 0;
+    background: linear-gradient(#ee7203, #ee7203) no-repeat left center / 26px 2px;
+    color: #ee7203;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.form-all ul.form-section:first-of-type > li[data-type="control_head"]:first-child .form-header {
+    color: #ffffff !important;
+    font-size: 38px !important;
+}
+
+.form-all ul.form-section:first-of-type > li[data-type="control_head"]:first-child .form-subHeader {
+    max-width: 46ch;
+    color: #b9bcc3 !important;
+}
+
+/* ---------------------------------------------------------------- Lignes */
+.form-all .form-line {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 44px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+}
+
+/* Deux champs côte à côte (colonnes Jotform) */
+.form-all .form-line.form-line-column { width: 50% !important; }
+.form-all .form-line.form-line-column.form-col-1 { padding-right: 9px !important; }
+.form-all .form-line.form-line-column.form-col-2 { padding-left: 9px !important; }
+
+/* Colonne seule (sans voisin à droite) : toute la largeur */
+.form-all .form-line.form-line-column.form-col-1:not(:has(+ .form-line-column:not(.form-col-1))) {
+    width: 100% !important;
+    padding-right: 44px !important;
+}
+
+.form-all .form-line.form-line-active { background: transparent !important; }
+
+.form-all .form-label,
+.form-all .form-label.form-label-auto,
+.form-all .form-label-top,
+.form-all .form-label-left,
+.form-all .form-label-right {
+    display: block !important;
+    float: none !important;
+    text-align: left !important;
+    width: 100% !important;
+    margin: 0 0 9px !important;
+    padding: 0 !important;
+    color: #101113 !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.35 !important;
+}
+
+.form-all .form-required {
+    margin-left: 3px;
+    color: #ee7203 !important;
+    font-weight: 800;
+}
+
+.form-all .form-sub-label {
+    min-height: 0 !important;
+    margin: 6px 0 0 2px !important;
+    color: #8a8f98 !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+}
+
+.form-all .form-description,
+.form-all .form-description-content {
+    color: #666b74 !important;
+    font-size: 13px !important;
+}
+
+/* ---------------------------------------------------------------- Champs */
+.form-all .form-input-wide,
+.form-all .form-input { width: 100% !important; max-width: 100% !important; margin: 0 !important; float: none !important; }
+
+.form-all .form-textbox,
+.form-all .form-textarea,
+.form-all .form-dropdown {
+    box-sizing: border-box !important;
+    height: 54px !important;
+    padding: 0 16px !important;
+    background-color: #faf8f5 !important;
+    border: 1.5px solid #e9e4dd !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    color: #1d1f23 !important;
+    font-size: 15.5px !important;
+    font-weight: 500 !important;
+    outline: 0 !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+/* Champs simples sur toute la largeur de la carte */
+.form-all li[data-type="control_textbox"] .form-textbox,
+.form-all li[data-type="control_email"] .form-textbox,
+.form-all li[data-type="control_phone"] .form-textbox,
+.form-all li[data-type="control_fullname"] .form-textbox,
+.form-all li[data-type="control_number"] .form-textbox,
+.form-all li[data-type="control_dropdown"] .form-dropdown,
+.form-all li[data-type="control_textarea"] .form-textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.form-all li[data-type="control_textbox"] .form-sub-label-container,
+.form-all li[data-type="control_email"] .form-sub-label-container,
+.form-all li[data-type="control_phone"] .form-sub-label-container,
+.form-all li[data-type="control_number"] .form-sub-label-container,
+.form-all li[data-type="control_textarea"] .form-sub-label-container {
+    display: block !important;
+    width: 100% !important;
+}
+
+.form-all li[data-type="control_fullname"] .form-sub-label-container + .form-sub-label-container {
+    margin-left: 18px !important;
+}
+
+.form-all .form-textarea {
+    height: auto !important;
+    min-height: 168px !important;
+    padding: 14px 16px !important;
+    line-height: 1.6 !important;
+    resize: vertical;
+}
+
+.form-all .form-textbox::placeholder,
+.form-all .form-textarea::placeholder {
+    color: #aaa39a !important;
+    font-weight: 400 !important;
+    opacity: 1;
+}
+
+.form-all .form-textbox:hover,
+.form-all .form-textarea:hover,
+.form-all .form-dropdown:hover {
+    border-color: #d5cdc2 !important;
+}
+
+.form-all .form-textbox:focus,
+.form-all .form-textarea:focus,
+.form-all .form-dropdown:focus {
+    background-color: #ffffff !important;
+    border-color: #ee7203 !important;
+    box-shadow: 0 0 0 4px rgba(238, 114, 3, 0.16) !important;
+}
+
+.form-all .form-dropdown {
+    padding-right: 46px !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNicgaGVpZ2h0PScxNicgdmlld0JveD0nMCAwIDI0IDI0JyBmaWxsPSdub25lJyBzdHJva2U9JyMxMDExMTMnIHN0cm9rZS13aWR0aD0nMi40JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnPjxwYXRoIGQ9J202IDkgNiA2IDYtNicvPjwvc3ZnPg==") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 16px center !important;
+    background-size: 16px !important;
+}
+
+/* ------------------------------------------------- Cases et boutons radio */
+.form-all .form-radio-item,
+.form-all .form-checkbox-item {
+    box-sizing: border-box;
+    margin: 0 0 8px !important;
+    padding: 13px 16px !important;
+    background: #faf8f5;
+    border: 1.5px solid #e9e4dd;
+    border-radius: 14px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-all .form-radio-item:hover,
+.form-all .form-checkbox-item:hover,
+.form-all .form-radio-item:has(input:checked),
+.form-all .form-checkbox-item:has(input:checked) {
+    background: #fff4e8;
+    border-color: #ee7203;
+}
+
+.form-all .form-radio-item label,
+.form-all .form-checkbox-item label {
+    color: #1d1f23 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+.form-all .form-radio,
+.form-all .form-checkbox { accent-color: #ee7203; }
+
+.form-all .form-radio:checked + label::before,
+.form-all .form-checkbox:checked + label::before {
+    background-color: #ee7203 !important;
+    border-color: #ee7203 !important;
+}
+
+/* ------------------------------------------------------- Envoi de fichier */
+.form-all .jfUpload-wrapper,
+.form-all .jfUpload-container,
+.form-all .qq-uploader {
+    border-radius: 14px !important;
+}
+
+.form-all .jfUpload-button,
+.form-all .qq-upload-button {
+    background: #101113 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------- Erreurs */
+.form-all .form-line.form-line-error { background: #fff5f2 !important; }
+
+.form-all .form-line-error .form-textbox,
+.form-all .form-line-error .form-textarea,
+.form-all .form-line-error .form-dropdown,
+.form-all .form-validation-error {
+    border-color: #d93a1e !important;
+    box-shadow: 0 0 0 4px rgba(217, 58, 30, 0.12) !important;
+}
+
+.form-all .form-error-message {
+    margin-top: 10px !important;
+    padding: 9px 14px !important;
+    background: #d93a1e !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+}
+
+.form-all .form-error-message .form-error-arrow { display: none !important; }
+
+.form-all .form-button-error {
+    color: #d93a1e !important;
+    font-weight: 600 !important;
+}
+
+/* --------------------------------------------------------------- Boutons */
+.form-all li[data-type="control_button"] { padding-top: 16px !important; padding-bottom: 0 !important; }
+
+.form-all .form-buttons-wrapper,
+.form-all .form-submit-clear-wrapper {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: stretch !important;
+    margin: 0 !important;
+    padding: 26px 0 0 !important;
+    background: transparent !important;
+    border-top: 1px solid #e9e4dd !important;
+}
+
+.form-all .form-submit-button,
+.form-all .form-submit-button.submit-button {
+    flex: 1 1 100%;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 58px !important;
+    margin: 0 !important;
+    padding: 0 30px !important;
+    background: #ee7203 !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    color: #101113 !important;
+    font-size: 16.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0 !important;
+    text-shadow: none !important;
+    text-transform: none !important;
+    box-shadow: 0 16px 30px -14px rgba(238, 114, 3, 0.85) !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.form-all .form-submit-button::after {
+    content: "→";
+    display: inline-block;
+    margin-left: 12px;
+    font-weight: 700;
+    transition: transform 0.2s ease;
+}
+
+.form-all .form-submit-button:hover {
+    background: #ff8a1f !important;
+    transform: translateY(-2px);
+    box-shadow: 0 22px 36px -14px rgba(238, 114, 3, 0.9) !important;
+}
+
+.form-all .form-submit-button:hover::after { transform: translateX(5px); }
+.form-all .form-submit-button:active { transform: translateY(0); }
+
+.form-all .form-submit-button:focus-visible {
+    outline: 3px solid #101113 !important;
+    outline-offset: 3px;
+}
+
+/* Boutons secondaires : effacer, imprimer, précédent */
+.form-all .form-submit-reset,
+.form-all .form-submit-print,
+.form-all .form-pagebreak-back {
+    flex: 1 1 0;
+    height: 52px !important;
+    margin: 0 !important;
+    padding: 0 24px !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1.5px solid #e9e4dd !important;
+    border-radius: 999px !important;
+    color: #1d1f23 !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    transition: border-color 0.2s ease !important;
+}
+
+.form-all .form-submit-reset:hover,
+.form-all .form-submit-print:hover,
+.form-all .form-pagebreak-back:hover { border-color: #101113 !important; }
+
+.form-all .form-pagebreak-next {
+    height: 52px !important;
+    padding: 0 28px !important;
+    background: #101113 !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+.form-all .form-pagebreak-next:hover { background: #2a2d33 !important; }
+
+.form-all .form-pagebreak {
+    margin: 10px 44px 0 !important;
+    padding: 24px 0 0 !important;
+    border-top: 1px solid #e9e4dd !important;
+}
+
+/* ------------------------------------------------------------------ Liens */
+.form-all a { color: #c95c00; font-weight: 600; }
+.form-all a:hover { color: #ee7203; }
+
+/* ----------------------------------------------------------------- Mobile */
+@media (max-width: 640px) {
+    .supernova .form-all,
+    .form-all {
+        width: auto !important;
+        margin: 14px 12px !important;
+        border-radius: 20px !important;
+    }
+
+    html.supernova.isEmbeded .form-all { margin: 2px 2px 40px !important; }
+
+    .form-all .form-header-group { padding: 24px 22px 4px !important; }
+
+    .form-all ul.form-section:first-of-type > li[data-type="control_head"]:first-child .form-header-group {
+        padding: 34px 22px 66px !important;
+    }
+
+    .form-all ul.form-section:first-of-type > li[data-type="control_head"]:first-child .form-header-group::after { height: 32px; }
+
+    .form-all ul.form-section:first-of-type > li[data-type="control_head"]:first-child .form-header { font-size: 30px !important; }
+
+    .form-all .form-line,
+    .form-all .form-line.form-line-column,
+    .form-all .form-line.form-line-column.form-col-1,
+    .form-all .form-line.form-line-column.form-col-2 {
+        width: 100% !important;
+        padding: 10px 22px !important;
+    }
+
+    .form-all .form-line.form-line-column.form-col-1:not(:has(+ .form-line-column:not(.form-col-1))) {
+        padding-right: 22px !important;
+    }
+
+    .form-all li[data-type="control_fullname"] [data-wrapper-react] { flex-wrap: wrap; }
+
+    .form-all li[data-type="control_fullname"] .form-sub-label-container { flex: 1 1 100% !important; }
+
+    .form-all li[data-type="control_fullname"] .form-sub-label-container + .form-sub-label-container {
+        margin: 12px 0 0 !important;
+    }
+
+    .form-all .form-pagebreak { margin: 10px 22px 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-all *,
+    .form-all *::after { transition: none !important; }
+}

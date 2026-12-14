@@ -11,6 +11,9 @@ export const SITE = {
   facebook: "https://www.facebook.com/profile.php?id=100087157290021",
   instagram: "https://www.instagram.com/ommio_immobilier/",
   agent: "Victor Gregorio",
+  /* Identifiant du formulaire Jotform affiché sur la page /devis
+     (https://form.jotform.com/<identifiant>). */
+  devisFormId: "263472891866372",
 } as const;
 
 /* Si vous branchez un service d'envoi (route API, Formspree, etc.), mettez son
@@ -25,4 +28,5 @@ export const NAV = [
   { href: "/vente", label: "Vente" },
   { href: "/gestion", label: "Gestion locative" },
   { href: "/syndic", label: "Syndic" },
+  { href: "/devis", label: "Devis" },
 ] as const;
