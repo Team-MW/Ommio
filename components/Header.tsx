@@ -35,11 +35,6 @@ export default function Header() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/#contact" onClick={() => setOpen(false)}>
-                Contact
-              </Link>
-            </li>
           </ul>
         </nav>
         <div className="header-cta">

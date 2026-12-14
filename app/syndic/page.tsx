@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Checklist from "@/components/Checklist";
 import ContactSection from "@/components/ContactSection";
+import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import SocialBand from "@/components/SocialBand";
+import { FAQ_SYNDIC } from "@/content/faq";
 
 export const metadata: Metadata = {
-  title: "Syndic de copropriété",
+  title: "Syndic de copropriété à Cugnaux et Sud de Toulouse",
+  alternates: { canonical: "/syndic" },
   description:
     "OMMIO gère votre copropriété en collaboration avec le conseil syndical dans le Sud de Toulouse : proximité, 25 ans d’expérience, transparence, réactivité.",
 };
@@ -50,6 +53,7 @@ export default function Syndic() {
     <>
       <PageHero
         titre="Syndic de copropriété"
+        chemin="/syndic"
         texte="OMMIO gère votre copropriété en collaboration avec le conseil syndical. Nous travaillons ensemble pour avancer."
       >
         <a className="btn btn-primary" href="#contact">Contacter notre équipe</a>
@@ -93,6 +97,8 @@ export default function Syndic() {
           <Checklist items={MISSIONS} colonnes={2} />
         </div>
       </section>
+
+      <Faq questions={FAQ_SYNDIC} titre="Vos questions sur le syndic de copropriété" />
 
       <SocialBand />
 

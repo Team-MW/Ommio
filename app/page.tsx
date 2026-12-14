@@ -1,14 +1,19 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ContactSection from "@/components/ContactSection";
+import Faq from "@/components/Faq";
 import HeroSearch from "@/components/HeroSearch";
 import Icon from "@/components/Icon";
 import ListingCard from "@/components/ListingCard";
 import SocialBand from "@/components/SocialBand";
 import { ANNONCES, type Annonce, capitale, disponiblesDabord, euro, getAnnonce, lieu } from "@/lib/annonces";
+import { FAQ_ACCUEIL } from "@/content/faq";
 import { SITE } from "@/lib/site";
 
 /* Biens mis en avant dans le bandeau d'accueil (identifiants de lib/annonces.ts) */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 const A_LA_UNE = ["maison-saint-agne", "local-saint-orens", "appartement-croix-de-pierre"];
 
 const ENGAGEMENTS = [
@@ -159,6 +164,8 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+
+      <Faq questions={FAQ_ACCUEIL} />
 
       <SocialBand />
 

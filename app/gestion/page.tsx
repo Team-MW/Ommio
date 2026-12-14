@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Checklist from "@/components/Checklist";
 import ContactSection from "@/components/ContactSection";
+import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import SocialBand from "@/components/SocialBand";
+import { FAQ_GESTION } from "@/content/faq";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Gestion locative",
+  title: "Gestion locative à Cugnaux et dans le Sud toulousain",
+  alternates: { canonical: "/gestion" },
   description:
-    "Gestion locative avec OMMIO : interlocuteur unique, proximité, échange, réactivité, disponibilité. Recherche des locataires, rédaction des baux, encaissement des loyers, suivi des travaux.",
+    "Gestion locative avec OMMIO : un interlocuteur unique, proche et réactif. Recherche des locataires, rédaction des baux, encaissement des loyers, suivi des travaux.",
 };
 
 const VALEURS = [
@@ -37,7 +40,7 @@ const PRESTATIONS = [
 export default function Gestion() {
   return (
     <>
-      <PageHero titre="Gestion locative" texte="OMMIO a développé son portefeuille clients sur la confiance et la fidélité.">
+      <PageHero titre="Gestion locative" chemin="/gestion" texte="OMMIO a développé son portefeuille clients sur la confiance et la fidélité.">
         <a className="btn btn-primary" href="#contact">Recevoir une proposition</a>
         <a className="btn btn-outline-light" href={SITE.telephoneLien}>
           <Icon name="phone" />
@@ -73,6 +76,8 @@ export default function Gestion() {
           <Checklist items={PRESTATIONS} />
         </div>
       </section>
+
+      <Faq questions={FAQ_GESTION} titre="Vos questions sur la gestion locative" />
 
       <SocialBand />
 

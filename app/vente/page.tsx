@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import Faq from "@/components/Faq";
 import ListingExplorer from "@/components/ListingExplorer";
 import PageHero from "@/components/PageHero";
+import { FAQ_VENTE } from "@/content/faq";
 import { ANNONCES } from "@/lib/annonces";
 import { SITE } from "@/lib/site";
 
 const TEXTE = "Nos biens à vendre : OMMIO vous propose un large choix de biens immobiliers à l’achat, maison, appartement, terrain…";
 
-export const metadata: Metadata = { title: "Vente", description: TEXTE };
+export const metadata: Metadata = { title: "Biens à vendre : maisons, appartements, terrains", description: TEXTE, alternates: { canonical: "/vente" } };
 
 export default function Page() {
   const annonces = ANNONCES.filter((a) => a.transaction === "vente");
   return (
     <>
-      <PageHero titre="Vente" texte={TEXTE} />
+      <PageHero titre="Vente" texte={TEXTE} chemin="/vente" />
 
       <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="wrap">
@@ -38,6 +40,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <Faq questions={FAQ_VENTE} titre="Vos questions sur l’achat et la vente" blanc />
     </>
   );
 }

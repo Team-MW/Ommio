@@ -1,50 +1,44 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect } from "react";
-
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+import { useEffect } from "react";
 
 /* Fait apparaître en douceur les blocs « .reveal » la première fois qu'ils
-   entrent à l'écran. Sans JavaScript, tout reste simplement visible. */
+   entrent à l'écran. L'effet passe par l'API d'animation du navigateur : le
+   HTML n'est pas modifié, et sans JavaScript tout reste simplement visible. */
 export default function Reveal() {
-  const pathname = usePathname();
+  useEffect(() => {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  useIsoLayoutEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const root = document.documentElement;
-    const vus = new WeakSet<Element>();
+    const suivis = new WeakSet<Element>();
+    let premierPassage = true;
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        let rang = 0;
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const el = e.target as HTMLElement;
-          const delai = Math.min(rang++, 5) * 70;
-          el.style.setProperty("--reveal-delay", `${delai}ms`);
-          el.classList.add("is-in");
-          // une fois apparu, le bloc retrouve ses propres transitions (survol…)
-          window.setTimeout(() => el.classList.add("is-done"), delai + 800);
-          io.unobserve(el);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
-    );
+    const io = new IntersectionObserver((entries) => {
+      let rang = 0;
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        // ce qui est déjà à l'écran à l'arrivée sur la page reste affiché tel quel
+        if (premierPassage) return;
+        e.target.animate(
+          [
+            { opacity: 0, transform: "translateY(20px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 700, delay: Math.min(rang++, 5) * 70, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" },
+        );
+      });
+      premierPassage = false;
+    });
 
     const suivre = () => {
-      document.querySelectorAll(".reveal:not(.is-in)").forEach((el) => {
-        if (vus.has(el)) return;
-        vus.add(el);
-        // déjà à l'écran au chargement : visible tout de suite, sans effet
-        const r = el.getBoundingClientRect();
-        if (!root.classList.contains("reveal-on") && r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-in", "is-done");
-        else io.observe(el);
+      document.querySelectorAll(".reveal").forEach((el) => {
+        if (suivis.has(el)) return;
+        suivis.add(el);
+        io.observe(el);
       });
     };
 
     suivre();
-    root.classList.add("reveal-on");
     const mo = new MutationObserver(suivre);
     mo.observe(document.body, { childList: true, subtree: true });
 
@@ -52,7 +46,7 @@ export default function Reveal() {
       io.disconnect();
       mo.disconnect();
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }

@@ -5,6 +5,7 @@ import { CONDITIONS_GENERALES } from "@/content/legal";
 export const metadata: Metadata = {
   title: "Conditions générales d’utilisation",
   description: "Conditions générales d’utilisation du site ommio.fr.",
+  alternates: { canonical: "/conditions-generales" },
 };
 
 export default function Page() {

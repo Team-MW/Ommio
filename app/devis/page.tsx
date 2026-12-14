@@ -6,6 +6,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Demande de devis",
+  alternates: { canonical: "/devis" },
   description: "Demandez un devis à OMMIO Immobilier : gestion locative, syndic de copropriété, location et vente dans le Sud de Toulouse.",
 };
 

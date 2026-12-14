@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import Faq from "@/components/Faq";
 import ListingExplorer from "@/components/ListingExplorer";
 import PageHero from "@/components/PageHero";
+import { FAQ_LOCATION } from "@/content/faq";
 import { ANNONCES } from "@/lib/annonces";
 import { SITE } from "@/lib/site";
 
 const TEXTE = "Nos offres de location : appartements, maisons et locaux à Toulouse et dans le Sud toulousain.";
 
-export const metadata: Metadata = { title: "Location", description: TEXTE };
+export const metadata: Metadata = { title: "Location d’appartements et de maisons à Toulouse et environs", description: TEXTE, alternates: { canonical: "/location" } };
 
 export default function Page() {
   const annonces = ANNONCES.filter((a) => a.transaction === "location");
   return (
     <>
-      <PageHero titre="Location" texte={TEXTE} />
+      <PageHero titre="Location" texte={TEXTE} chemin="/location" />
 
       <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="wrap">
@@ -38,6 +40,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <Faq questions={FAQ_LOCATION} titre="Vos questions sur la location" blanc />
     </>
   );
 }

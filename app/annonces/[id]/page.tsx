@@ -6,8 +6,9 @@ import ContactForm from "@/components/ContactForm";
 import EnergyScale from "@/components/EnergyScale";
 import Gallery from "@/components/Gallery";
 import Icon from "@/components/Icon";
+import JsonLd, { filAriane } from "@/components/JsonLd";
 import ListingCard from "@/components/ListingCard";
-import { ANNONCES, capitale, codePostal, disponiblesDabord, euro, getAnnonce } from "@/lib/annonces";
+import { ANNONCES, capitale, codePostal, disponiblesDabord, euro, getAnnonce, lieu } from "@/lib/annonces";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -20,7 +21,13 @@ export async function generateMetadata({ params }: PageProps<"/annonces/[id]">):
   if (!a) return { title: "Annonce introuvable" };
   const isLoc = a.transaction === "location";
   const description = `${isLoc ? "À louer" : "À vendre"} : ${a.titre} — ${euro(a.prix)}${isLoc ? " / mois" : ""}. OMMIO Immobilier, Cugnaux.`;
-  return { title: a.titre, description, openGraph: { title: a.titre, description, images: [a.photos[0]] } };
+  const titre = `${capitale(a.titre)} ${isLoc ? "à louer" : "à vendre"} — ${lieu(a)}`;
+  return {
+    title: titre,
+    description,
+    alternates: { canonical: `/annonces/${a.id}` },
+    openGraph: { type: "website", siteName: SITE.nom, locale: "fr_FR", title: titre, description, images: [a.photos[0]] },
+  };
 }
 
 export default async function AnnoncePage({ params }: PageProps<"/annonces/[id]">) {
@@ -60,6 +67,24 @@ export default async function AnnoncePage({ params }: PageProps<"/annonces/[id]"
 
   return (
     <>
+      <JsonLd data={filAriane([{ nom: "Accueil", chemin: "/" }, { nom: isLoc ? "Location" : "Vente", chemin: liste }, { nom: a.titre, chemin: `/annonces/${a.id}` }])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "RealEstateListing",
+          name: a.titre,
+          url: `${SITE.url}/annonces/${a.id}`,
+          image: a.photos.slice(0, 6).map((p) => SITE.url + p),
+          offers: {
+            "@type": "Offer",
+            price: a.prix,
+            priceCurrency: "EUR",
+            availability: a.statut ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+            businessFunction: isLoc ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell",
+            seller: { "@id": `${SITE.url}/#agence` },
+          },
+        }}
+      />
       <div className="wrap">
         <ol className="crumbs crumbs-light">
           <li><Link href="/">Accueil</Link></li>

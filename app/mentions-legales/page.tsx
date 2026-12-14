@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { MENTIONS_LEGALES } from "@/content/legal";
 
-export const metadata: Metadata = { title: "Mentions légales", description: "Mentions légales du site ommio.fr." };
+export const metadata: Metadata = { title: "Mentions légales", description: "Mentions légales du site ommio.fr.", alternates: { canonical: "/mentions-legales" } };
 
 export default function Page() {
   return (
