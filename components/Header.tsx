@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
+import LogoLink from "./LogoLink";
 import { NAV, SITE } from "@/lib/site";
 
 export default function Header() {
@@ -25,9 +25,7 @@ export default function Header() {
   return (
     <header className={"site-header" + (open ? " nav-open" : "")}>
       <div className="wrap header-inner">
-        <Link className="brand" href="/" aria-label="OMMIO Immobilier — accueil" onClick={() => setOpen(false)}>
-          <Image src="/logo-ommio.png" alt="OMMIO Immobilier" width={640} height={203} priority />
-        </Link>
+        <LogoLink className="brand" priority onNavigate={() => setOpen(false)} />
         <nav className="nav" id="menu" aria-label="Navigation principale">
           <ul>
             {NAV.map((item) => (

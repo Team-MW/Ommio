@@ -3,6 +3,7 @@ import Checklist from "@/components/Checklist";
 import ContactSection from "@/components/ContactSection";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
+import SocialBand from "@/components/SocialBand";
 
 export const metadata: Metadata = {
   title: "Syndic de copropriété",
@@ -92,6 +93,8 @@ export default function Syndic() {
           <Checklist items={MISSIONS} colonnes={2} />
         </div>
       </section>
+
+      <SocialBand />
 
       <ContactSection
         surtitre="Syndic"

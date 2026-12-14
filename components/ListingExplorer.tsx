@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import Icon from "./Icon";
 import ListingCard from "./ListingCard";
+import ListingMap from "./ListingMap";
 import { type Annonce, capitale, disponiblesDabord, euro } from "@/lib/annonces";
 
 type Props = { annonces: Annonce[]; transaction: "location" | "vente" };
@@ -24,6 +26,8 @@ export default function ListingExplorer({ annonces, transaction }: Props) {
   const [ville, setVille] = useState(() => initial("ville", villes));
   const [budget, setBudget] = useState(() => initial("budget", budgets.map(String)));
   const [tri, setTri] = useState("");
+  const [vue, setVue] = useState<"liste" | "carte">(() => (params.get("vue") === "carte" ? "carte" : "liste"));
+  const [survol, setSurvol] = useState<string | null>(null);
 
   const list = useMemo(() => {
     let l = annonces.filter(
@@ -91,25 +95,49 @@ export default function ListingExplorer({ annonces, transaction }: Props) {
       <div className="results-bar" aria-live="polite">
         <span>
           <strong>{list.length}</strong> bien{list.length > 1 ? "s" : ""} {transaction === "location" ? "à louer" : "à vendre"}
+          {filtered && (
+            <>
+              {" · "}
+              <button type="button" onClick={reset}>
+                Effacer les filtres
+              </button>
+            </>
+          )}
         </span>
-        {filtered && (
-          <button type="button" onClick={reset}>
-            Effacer les filtres
+        <div className="view-toggle" role="group" aria-label="Affichage">
+          <button type="button" aria-pressed={vue === "liste"} onClick={() => setVue("liste")}>
+            <Icon name="grid" />
+            Liste
           </button>
-        )}
+          <button type="button" aria-pressed={vue === "carte"} onClick={() => setVue("carte")}>
+            <Icon name="map" />
+            Carte
+          </button>
+        </div>
       </div>
 
-      <div className="listing-grid">
-        {list.length ? (
-          list.map((a) => <ListingCard key={a.id} annonce={a} />)
-        ) : (
-          <div className="empty">
-            <strong>Aucun bien ne correspond à ces critères pour le moment.</strong>
-            Élargissez votre recherche ou contactez-nous : nous vous prévenons dès qu’un bien correspond.
-            <br />
-            <Link className="btn btn-dark" href="/#contact">
-              Nous contacter
-            </Link>
+      <div className={vue === "carte" ? "map-layout" : undefined}>
+        <div className="listing-grid">
+          {list.length ? (
+            list.map((a) => (
+              <div key={a.id} className="card-slot" onMouseEnter={() => setSurvol(a.id)} onMouseLeave={() => setSurvol(null)}>
+                <ListingCard annonce={a} />
+              </div>
+            ))
+          ) : (
+            <div className="empty">
+              <strong>Aucun bien ne correspond à ces critères pour le moment.</strong>
+              Élargissez votre recherche ou contactez-nous : nous vous prévenons dès qu’un bien correspond.
+              <br />
+              <Link className="btn btn-dark" href="/#contact">
+                Nous contacter
+              </Link>
+            </div>
+          )}
+        </div>
+        {vue === "carte" && (
+          <div className="map-pane">
+            <ListingMap annonces={list} actif={survol} />
           </div>
         )}
       </div>

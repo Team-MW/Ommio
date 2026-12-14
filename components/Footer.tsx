@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import Icon from "./Icon";
+import LogoLink from "./LogoLink";
 import { SITE } from "@/lib/site";
 
 export default function Footer() {
@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <Image src="/logo-ommio.png" alt="OMMIO Immobilier" width={640} height={203} />
+          <LogoLink className="footer-logo" />
           <p>Votre agence immobilière proche de ses clients, près de chez vous : syndic, gestion locative, location, achat et vente.</p>
           <div className="footer-social">
             <a href={SITE.facebook} target="_blank" rel="noopener" aria-label="Facebook">

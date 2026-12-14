@@ -4,6 +4,7 @@ import ContactSection from "@/components/ContactSection";
 import HeroSearch from "@/components/HeroSearch";
 import Icon from "@/components/Icon";
 import ListingCard from "@/components/ListingCard";
+import SocialBand from "@/components/SocialBand";
 import { ANNONCES, type Annonce, capitale, disponiblesDabord, euro, getAnnonce, lieu } from "@/lib/annonces";
 import { SITE } from "@/lib/site";
 
@@ -86,26 +87,6 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head reveal">
-            <span className="eyebrow">Nos engagements</span>
-            <h2>OMMIO met en avant des points essentiels pour chaque client</h2>
-            <p>Forte de son expérience en immobilier, l’équipe d’OMMIO saura vous conseiller dans vos différents projets immobiliers.</p>
-          </div>
-          <div className="pillars">
-            {ENGAGEMENTS.map((e) => (
-              <div key={e.titre} className="pillar reveal">
-                <div className="ico">
-                  <Icon name={e.icon} />
-                </div>
-                <h3>{e.titre}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section section-white" id="biens">
         <div className="wrap">
           <div className="head-row reveal">
@@ -129,6 +110,26 @@ export default function Accueil() {
       <section className="section">
         <div className="wrap">
           <div className="section-head reveal">
+            <span className="eyebrow">Nos engagements</span>
+            <h2>OMMIO met en avant des points essentiels pour chaque client</h2>
+            <p>Forte de son expérience en immobilier, l’équipe d’OMMIO saura vous conseiller dans vos différents projets immobiliers.</p>
+          </div>
+          <div className="pillars">
+            {ENGAGEMENTS.map((e) => (
+              <div key={e.titre} className="pillar reveal">
+                <div className="ico">
+                  <Icon name={e.icon} />
+                </div>
+                <h3>{e.titre}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-white">
+        <div className="wrap">
+          <div className="section-head reveal">
             <span className="eyebrow">Nos services</span>
             <h2>Une équipe disponible, réactive et à l’écoute vous accompagne et vous propose :</h2>
           </div>
@@ -146,6 +147,8 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+
+      <SocialBand />
 
       <ContactSection
         surtitre="Contact"

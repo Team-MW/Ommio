@@ -19,6 +19,9 @@ export type Annonce = {
   prix: number;
   adresse: string;
   ville: string;
+  /** position sur la carte (facultatif) : clic droit sur Google Maps > copier les coordonnées */
+  lat?: number;
+  lng?: number;
   surface: string;
   terrain: string;
   pieces: string;
@@ -49,6 +52,8 @@ export const ANNONCES: Annonce[] = [
     "prix": 525000,
     "adresse": "impasse moulive",
     "ville": "Toulouse",
+    "lat": 43.5798392,
+    "lng": 1.4508039,
     "surface": "115",
     "terrain": "150",
     "pieces": "3",
@@ -93,6 +98,8 @@ export const ANNONCES: Annonce[] = [
     "prix": 246100,
     "adresse": "10 RUE ETIENNE BACQUIE",
     "ville": "",
+    "lat": 43.5720664,
+    "lng": 1.4237031,
     "surface": "100",
     "terrain": "",
     "pieces": "5",
@@ -147,6 +154,8 @@ export const ANNONCES: Annonce[] = [
     "prix": 762,
     "adresse": "20 chemin linières 31200",
     "ville": "Minimes",
+    "lat": 43.6196186,
+    "lng": 1.4451917,
     "surface": "51",
     "terrain": "",
     "pieces": "2",
@@ -185,6 +194,8 @@ export const ANNONCES: Annonce[] = [
     "prix": 880,
     "adresse": "14 chemin linieres 31200",
     "ville": "Minimes",
+    "lat": 43.6193933,
+    "lng": 1.4459894,
     "surface": "67",
     "terrain": "",
     "pieces": "3",
@@ -225,6 +236,8 @@ export const ANNONCES: Annonce[] = [
     "prix": 984,
     "adresse": "17 CHEMIN DU BLANQUET 31270",
     "ville": "VILLENEUVE TOLOSANE",
+    "lat": 43.525176,
+    "lng": 1.347533,
     "surface": "124",
     "terrain": "",
     "pieces": "5",
@@ -262,6 +275,8 @@ export const ANNONCES: Annonce[] = [
     "prix": 243800,
     "adresse": "22 CHEMIN DE BOURDAYA",
     "ville": "MURET",
+    "lat": 43.4590724,
+    "lng": 1.3325184,
     "surface": "110",
     "terrain": "",
     "pieces": "7",
@@ -298,6 +313,8 @@ export const ANNONCES: Annonce[] = [
     "prix": 865,
     "adresse": "saint orens de gameville",
     "ville": "SAINT ORENS",
+    "lat": 43.5546482,
+    "lng": 1.5325474,
     "surface": "68",
     "terrain": "",
     "pieces": "4",

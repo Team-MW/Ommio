@@ -3,6 +3,7 @@ import Checklist from "@/components/Checklist";
 import ContactSection from "@/components/ContactSection";
 import Icon from "@/components/Icon";
 import PageHero from "@/components/PageHero";
+import SocialBand from "@/components/SocialBand";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -72,6 +73,8 @@ export default function Gestion() {
           <Checklist items={PRESTATIONS} />
         </div>
       </section>
+
+      <SocialBand />
 
       <ContactSection
         surtitre="Gestion locative"

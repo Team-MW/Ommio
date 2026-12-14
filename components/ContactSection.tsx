@@ -33,16 +33,6 @@ export default function ContactSection({ surtitre, titre, texte, sujet, titreFor
               <span><small>Agence · {SITE.complement}</small>{SITE.adresse}, {SITE.ville}</span>
             </a>
           </div>
-          <div className="socials" aria-label="Nos réseaux sociaux">
-            <a className="social" href={SITE.facebook} target="_blank" rel="noopener">
-              <Icon name="facebook" />
-              Facebook
-            </a>
-            <a className="social" href={SITE.instagram} target="_blank" rel="noopener">
-              <Icon name="instagram" />
-              Instagram
-            </a>
-          </div>
           {carte && (
             <div className="map">
               <iframe
